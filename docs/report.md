@@ -180,8 +180,11 @@ is a prototype and is not safe for real traffic deployment without
 industrial-grade validation.
 
 **Q8. Can it detect emergency vehicles?**
-Not in the basic version. It can be added by training or using a model
-that detects ambulance / fire-truck classes.
+Yes, in v2 (8 Dec 2026): `visual_sim.py` (key `E`) and
+`main.py --emergency WEST` give the ambulance lane an immediate
+green (min 15 s), preempting the current cycle. In a real deployment
+the trigger would come from a YOLO class / siren sensor; here the
+priority logic itself is implemented and tested.
 
 **Q9. Fixed vs adaptive signals?**
 Fixed lights use predefined timing. Adaptive lights change timing

@@ -193,6 +193,57 @@ python dashboard.py        # or: ./run_dashboard.sh
 Live 4-way intersection with lights + counts + green timer, refreshing
 every 2 s. API: `/api/status`, `/api/latest`, `/api/history?limit=50`.
 
+## v2 — Advanced mode (added 8 Dec 2026)
+
+The basic demo above is the console version. v2 adds the parts that
+make it a proper advanced CPS project:
+
+### 6. Visual simulation — cars actually move (no extra install)
+
+```bash
+python visual_sim.py
+```
+
+A live animated intersection (stdlib `tkinter` only, so it runs on his
+Windows PC with the Python he just installed). Cars spawn per lane,
+queue up at red, and clear on green. Buttons / keys:
+
+| Key | What it does |
+|---|---|
+| `E` | Ambulance: spawns one and preempts the signal — its lane gets an immediate green (min 15 s) |
+| `P` | Pedestrian crossing: all-red + walk phase after the current green |
+| `R` | Rush hour on/off (spawn rates double) |
+| `Space` | Pause / resume |
+
+Stats shown live: cycles, cars passed, per-lane queues, average wait,
+max queue, emergency preemptions.
+
+### 7. Adaptive vs fixed-time — proof, not just a claim
+
+```bash
+python compare.py              # 60 cycles, skewed rush-hour traffic
+python compare.py --cycles 120 --seed 7
+```
+
+Same traffic through both controllers. On the default run adaptive
+cuts average wait by **~55%** vs a fixed 15 s timer (7.8 vs 17.5 cycles,
+589 vs 338 cars passed in 60 cycles) and writes `compare_results.csv`.
+Use this table in the college report / viva — it answers "why adaptive?"
+
+### 8. Emergency priority (console demo too)
+
+```bash
+python main.py --source synthetic --cycles 2 --fast --no-gui --emergency WEST
+```
+
+The WEST lane gets green first even with 0 cars there. The controller
+also has an anti-starvation guard: a lane cannot win 3 cycles in a row
+while another lane has 4+ vehicles waiting.
+
+**Tests:** 59 pass (`pytest -q`) — 49 original + 10 v2 tests covering
+emergency priority, the starvation guard, the comparison, and the
+visual-sim logic headlessly (no display needed).
+
 ### Useful flags
 
 | Flag | Meaning |
@@ -205,6 +256,7 @@ every 2 s. API: `/api/status`, `/api/latest`, `/api/history?limit=50`.
 | `--fast` | Scale green/yellow/all-red ×0.2 (quick demo) |
 | `--no-gui` | No video window (headless / SSH) |
 | `--log FILE` | CSV log path (default `traffic_log.csv`) |
+| `--emergency DIR` | v2: that lane gets an immediate green on cycle 1 |
 
 ## Calibration
 

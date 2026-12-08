@@ -126,6 +126,11 @@ def parse_args(argv=None):
                              "(quick demo)")
     parser.add_argument("--no-gui", action="store_true",
                         help="do not open a video window (headless use)")
+    parser.add_argument("--emergency", choices=["NORTH", "EAST", "SOUTH", "WEST"],
+                        default=None,
+                        help="v2: emergency-vehicle lane -- that lane gets "
+                             "an immediate green on the first cycle, "
+                             "whatever the counts say")
     parser.add_argument("--log", default=LOG_FILE,
                         help=f"CSV log file (default: {LOG_FILE})")
     return parser.parse_args(argv)
@@ -205,8 +210,16 @@ def main(argv=None):
                     break
                 counts, annotated_frame = detector.detect(frame)
 
-            selected = controller.choose_next_direction(counts)
-            green_time = controller.calculate_green_time(counts[selected])
+            # v2: emergency preemption on the first cycle only.
+            emergency = args.emergency if cycles_done == 0 else None
+            selected = controller.choose_next_direction(counts, emergency=emergency)
+            if emergency is not None:
+                green_time = controller.calculate_emergency_green_time(
+                    counts[selected])
+                print(f"[EMERGENCY] {selected} lane preempted for "
+                      f"emergency vehicle -- green {green_time}s")
+            else:
+                green_time = controller.calculate_green_time(counts[selected])
 
             print("-" * 40)
             print(f"Vehicle counts: {counts}")
