@@ -1,0 +1,10 @@
+# Raspberry Pi (install with: pip install -r requirements-pi.txt)
+# OpenCV from apt is more reliable on the Pi than the pip wheel:
+#   sudo apt install python3-opencv -y
+# If you use the apt package, remove the opencv line below.
+opencv-python>=4.8
+numpy>=1.24
+ultralytics>=8.0
+gpiozero>=1.6
+flask>=2.3
+pytest>=7.0

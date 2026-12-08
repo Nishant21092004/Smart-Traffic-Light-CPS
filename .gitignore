@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+env/
+*.pt
+*.onnx
+*.engine
+traffic_log.csv
+traffic_state.json
+videos/*.mp4
+videos/*.avi
+!videos/.gitkeep
+.DS_Store
+.pytest_cache/
+*.log

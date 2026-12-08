@@ -1,0 +1,5 @@
+timestamp,north_count,east_count,south_count,west_count,selected_direction,green_time
+2026-12-08 13:00:00,0,0,0,0,NORTH,5
+2026-12-08 13:00:05,2,5,1,0,EAST,15
+2026-12-08 13:00:20,9,3,4,2,NORTH,20
+2026-12-08 13:00:40,1,1,6,6,SOUTH,15

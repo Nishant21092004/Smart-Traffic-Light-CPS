@@ -1,0 +1,7 @@
+# Laptop / general (Python 3.9+)
+opencv-python>=4.8
+numpy>=1.24
+ultralytics>=8.0
+gpiozero>=1.6
+flask>=2.3
+pytest>=7.0
